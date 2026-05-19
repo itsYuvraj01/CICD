@@ -1,0 +1,4 @@
+[dotenv@17.2.4] injecting env (1) from .env -- tip: ⚙️  specify custom .env file path with { path: '/custom/path/.env' }
+[dotenv@17.2.4] injecting env (0) from .env -- tip: 👥 sync secrets across teammates & machines: https://dotenvx.com/ops
+Server is running on port \\.\pipe\89eba8ca-3bb3-403a-a675-bf8b12a75ca8
+MongoDB Connected: ac-qd5fmzo-shard-00-02.bi0530m.mongodb.net

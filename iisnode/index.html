@@ -1,0 +1,87 @@
+<html>
+<head>
+    <title>iisnode logs</title>
+    <style type="text/css">
+        body
+        {
+            font-family: "Trebuchet MS" , Arial, Helvetica, sans-serif;
+        }
+        table
+        {
+            border-collapse: collapse;
+        }
+        td, th
+        {
+            border: 1px solid lightgray;
+            padding: 3px 7px 2px 7px;
+        }
+        th
+        {
+            text-align: left;
+            padding-top: 5px;
+            padding-bottom: 4px;
+            background-color: Gray;
+            color: #ffffff;
+        }
+        td.stderr
+        {
+            color: Red;
+        }
+    </style>
+</head>
+<body>
+    <table id="logFilesTable">
+        <tr>
+            <th>
+                Computer name
+            </th>
+            <th>
+                PID
+            </th>
+            <th>
+                Type
+            </th>
+            <th>
+                Created
+            </th>
+            <th>
+                Link
+            </th>
+        </tr>
+    </table>
+    <p id="lastUpdated"></p>
+    <script type="text/javascript">
+
+        // this is replaced with actual data at runtime by code in interceptor.js
+        var logFiles = [{"file":"YUVRAJ-10268-stderr-1779172558094.txt","computername":"YUVRAJ","pid":10268,"type":"stderr","created":1779172558094},{"file":"YUVRAJ-10268-stdout-1779172558091.txt","computername":"YUVRAJ","pid":10268,"type":"stdout","created":1779172558091},{"file":"YUVRAJ-15032-stderr-1779172015657.txt","computername":"YUVRAJ","pid":15032,"type":"stderr","created":1779172015657},{"file":"YUVRAJ-15032-stdout-1779172015657.txt","computername":"YUVRAJ","pid":15032,"type":"stdout","created":1779172015657},{"file":"YUVRAJ-16808-stderr-1779172225364.txt","computername":"YUVRAJ","pid":16808,"type":"stderr","created":1779172225364},{"file":"YUVRAJ-16808-stdout-1779172225309.txt","computername":"YUVRAJ","pid":16808,"type":"stdout","created":1779172225309},{"file":"YUVRAJ-17064-stderr-1779172061230.txt","computername":"YUVRAJ","pid":17064,"type":"stderr","created":1779172061230},{"file":"YUVRAJ-17064-stdout-1779172061229.txt","computername":"YUVRAJ","pid":17064,"type":"stdout","created":1779172061229},{"file":"YUVRAJ-17104-stderr-1779173214027.txt","computername":"YUVRAJ","pid":17104,"type":"stderr","created":1779173214027},{"file":"YUVRAJ-17104-stdout-1779173214026.txt","computername":"YUVRAJ","pid":17104,"type":"stdout","created":1779173214026},{"file":"YUVRAJ-17184-stderr-1779172556123.txt","computername":"YUVRAJ","pid":17184,"type":"stderr","created":1779172556123},{"file":"YUVRAJ-17184-stdout-1779172556121.txt","computername":"YUVRAJ","pid":17184,"type":"stdout","created":1779172556121},{"file":"YUVRAJ-17300-stderr-1779172233042.txt","computername":"YUVRAJ","pid":17300,"type":"stderr","created":1779172233042},{"file":"YUVRAJ-17300-stdout-1779172233041.txt","computername":"YUVRAJ","pid":17300,"type":"stdout","created":1779172233041},{"file":"YUVRAJ-4500-stderr-1779172058468.txt","computername":"YUVRAJ","pid":4500,"type":"stderr","created":1779172058468},{"file":"YUVRAJ-4500-stdout-1779172058467.txt","computername":"YUVRAJ","pid":4500,"type":"stdout","created":1779172058467}];
+        var lastUpdated = 1779173216082;
+        var date = new Date();
+
+        date.setTime(lastUpdated);
+        document.getElementById('lastUpdated').innerHTML = 'Index was last updated ' + date;
+
+        logFiles.sort(function (a, b) {
+            return b.created - a.created;
+        });
+
+        var logFilesTable = document.getElementById("logFilesTable");
+        for (var i = 0; i < logFiles.length; i++) {
+            var logFile = logFiles[i];
+            date.setTime(logFile.created);
+            var row = logFilesTable.insertRow(-1);
+            var computerNameCell = row.insertCell(0);
+            var pidCell = row.insertCell(1);
+            var typeCell = row.insertCell(2);
+            var dateCell = row.insertCell(3);
+            var logCell = row.insertCell(4);
+            computerNameCell.innerHTML = logFile.computername;
+            pidCell.innerHTML = logFile.pid.toString();
+            typeCell.innerHTML = logFile.type;
+            typeCell.setAttribute('class', logFile.type);
+            dateCell.innerHTML = date.toString();
+            logCell.innerHTML = '<a href="' + logFile.file + '">log</a>';
+        };
+
+    </script>
+</body>
+</html>
